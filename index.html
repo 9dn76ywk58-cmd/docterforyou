@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="หมอแมวดูแลเธอ" />
+  <title>คลินิกคุณหมอแมว</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Prompt', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; padding: 20px; min-height: 100vh;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%);
+      display: flex; justify-content: center; align-items: center; color: #4a3b3c;
+    }
+    .app-card {
+      background: #ffffff; width: 100%; max-width: 400px; border-radius: 28px;
+      padding: 24px 20px; box-shadow: 0 12px 30px rgba(255, 138, 165, 0.22);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .badge {
+      display: inline-block; background: #ffe3ec; color: #d6336c;
+      font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .cat-avatar {
+      font-size: 86px; line-height: 1.1; margin: 6px 0;
+      display: inline-block; animation: float 2.8s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .speech-bubble {
+      background: #fff5f8; border: 2px solid #ffc2d4; border-radius: 20px;
+      padding: 16px; margin: 12px 0 20px; font-size: 15.5px; line-height: 1.6;
+      min-height: 92px; display: flex; align-items: center; justify-content: center;
+      flex-direction: column; transition: all 0.3s ease;
+    }
+    .section-title { font-size: 13px; color: #8c6d73; margin-bottom: 10px; font-weight: 500; }
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    button {
+      border: none; border-radius: 16px; padding: 12px 10px; font-size: 14px;
+      font-weight: 500; cursor: pointer; transition: transform 0.12s ease, opacity 0.2s;
+    }
+    button:active { transform: scale(0.95); }
+    .btn-happy { background: #e3fafc; color: #0b7285; }
+    .btn-tired { background: #fff3bf; color: #e67700; }
+    .btn-sick  { background: #ffe3e3; color: #c92a2a; }
+    .btn-miss  { background: #f3d9fa; color: #862e9c; }
+    .btn-med-yes { background: #d3f9d8; color: #2b8a3e; }
+    .btn-med-no  { background: #ffe8cc; color: #d9480f; }
+    .btn-love {
+      width: 100%; background: linear-gradient(90deg, #ff6b8b, #ff8fa3);
+      color: white; font-size: 16px; font-weight: 600; padding: 14px;
+      box-shadow: 0 6px 16px rgba(255, 107, 139, 0.35); margin-top: 6px;
+    }
+    .prescription {
+      margin-top: 14px; padding: 12px; border-radius: 14px; background: #f8f9fa;
+      border-left: 4px solid #ff6b8b; font-size: 13.5px; text-align: left; display: none;
+    }
+    .heart-pop {
+      position: fixed; font-size: 26px; pointer-events: none;
+      animation: popUp 1.2s ease-out forwards;
+    }
+    @keyframes popUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-120px) scale(1.4); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-card">
+    <div class="badge">🩺 คลินิกหัวใจคุณหมอแมว</div>
+    <div class="cat-avatar" id="catFace">🐱‍⚕️</div>
+
+    <div class="speech-bubble" id="catSpeech">
+      เหมียว~ วันนี้คนไข้คนเก่งของหมอเป็นยังไงบ้างครับ? เหนื่อยไหมเอ่ย?
+    </div>
+
+    <div class="section-title">1. เช็กอาการวันนี้หน่อยครับ</div>
+    <div class="btn-grid">
+      <button class="btn-happy" onclick="checkMood('happy')">😊 สดใส แข็งแรงดี</button>
+      <button class="btn-tired" onclick="checkMood('tired')">🥱 เหนื่อย / ล้าจัง</button>
+      <button class="btn-sick"  onclick="checkMood('sick')">🤒 ไม่ค่อยสบาย</button>
+      <button class="btn-miss"  onclick="checkMood('miss')">🥺 คิดถึงคนสร้างแอป</button>
+    </div>
+
+    <div class="section-title">2. เรื่องทานยา & ดูแลตัวเอง</div>
+    <div class="btn-grid">
+      <button class="btn-med-yes" onclick="checkMed(true)">💊 กินยาเรียบร้อย!</button>
+      <button class="btn-med-no"  onclick="checkMed(false)">🙈 ยังไม่ได้กินเลย</button>
+    </div>
+
+    <button class="btn-love" onclick="sendLove(event)">💖 กดรับกำลังใจ & อ้อมกอด</button>
+
+    <div class="prescription" id="prescriptionBox"></div>
+  </div>
+
+  <script>
+    const catFace = document.getElementById('catFace');
+    const catSpeech = document.getElementById('catSpeech');
+    const prescriptionBox = document.getElementById('prescriptionBox');
+
+    const loveQuotes = [
+      "เหมียว! คนสร้างแอปฝากมาบอกว่า 'รักนะ และภูมิใจในตัวเธอเสมอเลย' สู้ ๆ นะครับคนเก่ง 💕",
+      "ตรวจชีพจรแล้ว... หัวใจเต้นเป็นจังหวะ 'รักเธอมาก ๆ' เหมียว! พักผ่อนเยอะ ๆ นะ ❤️",
+      "ไม่ว่าวันนี้จะเจอเรื่องหนักแค่ไหน อย่าลืมว่ามีคนคอยเป็นกำลังใจให้อยู่ตรงนี้นะ รักนะครับ 🐾",
+      "หมอแมวสั่งจ่ายอ้อมกอดอุ่น ๆ 100 อัตรา! หายเหนื่อยเป็นปลิดทิ้งแน่นอน เหมียว~ 🥰"
+    ];
+
+    function checkMood(mood) {
+      prescriptionBox.style.display = 'block';
+      if (mood === 'happy') {
+        catFace.textContent = '😺';
+        catSpeech.textContent = 'เย้! เห็นคนไข้ยิ้มได้ หมอแมวก็ดีใจจนหางส่ายเลยครับ รักษาความสดใสแบบนี้ไว้นะ!';
+        prescriptionBox.innerHTML = '<b>📋 ใบสั่งยา:</b> ยิ้มกว้าง ๆ ต่อไป ดื่มน้ำสะอาดให้เพียงพอ และรับความรักไปเต็มร้อย!';
+      } else if (mood === 'tired') {
+        catFace.textContent = '😿';
+        catSpeech.textContent = 'โอ๋ ๆ เหนื่อยล้ามาทั้งวันเลยใช่ไหมครับ พักสายตาแป๊บนึงนะ คนเก่งเก่งที่สุดแล้ว';
+        prescriptionBox.innerHTML = '<b>📋 ใบสั่งยา:</b> วางมือจากงาน 10 นาที ยืดเส้นยืดสาย จิบน้ำอุ่น แล้วทักไปอ้อนคนสร้างแอปได้เลย!';
+      } else if (mood === 'sick') {
+        catFace.textContent = '🙀';
+        catSpeech.textContent = 'เหมียว! ไม่สบายตรงไหนหรือเปล่าครับ? รีบพักผ่อน ห่มผ้าอุ่น ๆ แล้วอย่าลืมกินยานะ เป็นห่วงมาก ๆ เลย';
+        prescriptionBox.innerHTML = '<b>📋 ใบสั่งยา:</b> นอนพักให้เต็มที่ งดนอนดึก ทานยาตามเวลา และให้คนสร้างแอปคอยดูแลอย่างใกล้ชิด!';
+      } else if (mood === 'miss') {
+        catFace.textContent = '😻';
+        catSpeech.textContent = 'อุ๊ย! อาการคิดถึงกำเริบเหรอครับ? คนสร้างแอปก็คิดถึงเธอเหมือนกันนะ รักนะจุ๊บ ๆ!';
+        prescriptionBox.innerHTML = '<b>📋 ใบสั่งยา:</b> แคปหน้าจอนี้ส่งไปหาคนสร้างแอปด่วน เพื่อเบิกตัวมารับกอดตัวจริง!';
+      }
+    }
+
+    function checkMed(taken) {
+      if (taken) {
+        catFace.textContent = '😸';
+        catSpeech.textContent = 'เก่งมากเลยครับคนไข้! ดูแลตัวเองดีแบบนี้ หมอแมวให้รางวัลเป็นดาวล้านดวงเลย ⭐';
+      } else {
+        catFace.textContent = '😾';
+        catSpeech.textContent = 'เหมียว! ดื้อไม่ได้นะครับ รีบไปทานยาและดื่มน้ำตามเยอะ ๆ เลย หมอแมวเป็นห่วงนะ!';
+      }
+    }
+
+    function sendLove(e) {
+      catFace.textContent = '😻';
+      const randomQuote = loveQuotes[Math.floor(Math.random() * loveQuotes.length)];
+      catSpeech.textContent = randomQuote;
+
+      for (let i = 0; i < 6; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart-pop';
+        heart.textContent = ['💖', '💕', '🐾', '❤️'][Math.floor(Math.random() * 4)];
+        heart.style.left = (e.clientX + (Math.random() * 120 - 60)) + 'px';
+        heart.style.top = (e.clientY - 20) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1200);
+      }
+    }
+  </script>
+</body>
+</html>
