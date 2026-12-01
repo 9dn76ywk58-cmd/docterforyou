@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เมี้ยว~ มีอะไรจะบอกนานะ 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #fff0f5;
+      --bg-2: #ffe4ec;
+      --primary: #ff5c8a;
+      --primary-dark: #e03e6b;
+      --secondary: #ffb3c6;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --text-main: #4a2c36;
+      --text-soft: #7d5360;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Mali', 'Prompt', sans-serif;
+      background: radial-gradient(circle at top, #fff7fa 0%, var(--bg-1) 45%, var(--bg-2) 100%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      padding: 16px;
+    }
+
+    /* พื้นหลังหัวใจลอย */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-bg-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.4;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* ปุ่มเสียงมุมขวาบน */
+    .sound-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid var(--secondary);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: 'Mali', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255, 92, 138, 0.15);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .sound-btn:hover {
+      transform: scale(1.05);
+      background: #fff;
+    }
+
+    /* กล่องหลัก */
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 3px solid #ffffff;
+      border-radius: 32px;
+      padding: 24px 20px 28px;
+      box-shadow: 0 18px 45px rgba(255, 92, 138, 0.18), 0 4px 15px rgba(0, 0, 0, 0.04);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe3ec;
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    /* กล่องคำพูดน้องแมว */
+    .speech-bubble {
+      position: relative;
+      background: #ffffff;
+      border: 2.5px solid #ffc2d4;
+      border-radius: 22px;
+      padding: 14px 18px;
+      margin: 4px auto 12px;
+      min-height: 78px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(255, 133, 161, 0.12);
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 12px 11px 0;
+      border-style: solid;
+      border-color: #ffc2d4 transparent transparent transparent;
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 9px 0;
+      border-style: solid;
+      border-color: #ffffff transparent transparent transparent;
+      z-index: 1;
+    }
+
+    .speech-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.4;
+    }
+
+    .speech-sub {
+      font-size: 14px;
+      color: var(--text-soft);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* พื้นที่ตัวละครแมว */
+    .cat-stage {
+      position: relative;
+      width: 270px;
+      height: 255px;
+      margin: 0 auto 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 10px 16px rgba(90, 55, 35, 0.16));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cat-stage:active .cat-svg {
+      transform: scale(0.95);
+    }
+
+    .pet-hint {
+      font-size: 12px;
+      color: #a67c89;
+      margin-bottom: 14px;
+      opacity: 0.9;
+    }
+
+    /* อนิเมชันส่วนต่างๆ ของแมว */
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(12deg); }
+    }
+
+    @keyframes earLeftTwitch {
+      0%, 90%, 100% { transform: rotate(0deg); }
+      94% { transform: rotate(-7deg); }
+      97% { transform: rotate(2deg); }
+    }
+
+    @keyframes earRightTwitch {
+      0%, 82%, 100% { transform: rotate(0deg); }
+      86% { transform: rotate(7deg); }
+      89% { transform: rotate(-2deg); }
+    }
+
+    @keyframes catBreathe {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .cat-tail {
+      transform-origin: 205px 225px;
+      animation: tailWag 2.6s ease-in-out infinite;
+    }
+
+    .cat-ear-left {
+      transform-origin: 85px 85px;
+      animation: earLeftTwitch 5s infinite;
+    }
+
+    .cat-ear-right {
+      transform-origin: 195px 85px;
+      animation: earRightTwitch 6.2s infinite;
+    }
+
+    .cat-body-group {
+      animation: catBreathe 3s ease-in-out infinite;
+    }
+
+    .big-heart-prop {
+      transform-origin: 140px 212px;
+      animation: heartPulse 1.3s ease-in-out infinite;
+    }
+
+    /* ปุ่มกดโต้ตอบ */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      min-height: 52px;
+      position: relative;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-family: 'Mali', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 6px 15px rgba(255, 92, 138, 0.25);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7597 0%, #ff477e 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 8px 20px rgba(255, 71, 126, 0.35);
+    }
+
+    .btn-secondary {
+      background: #fff0f4;
+      color: var(--primary-dark);
+      border: 2px solid #ffc2d4;
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: #ffe3ec;
+    }
+
+    /* เอฟเฟกต์หัวใจลอยตอนกดลูบหัว */
+    .pop-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 22px;
+      z-index: 100;
+      animation: popRise 1s ease-out forwards;
+    }
+
+    @keyframes popRise {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5);
+      }
+      50% {
+        opacity: 1;
+        transform: translate(-50%, -95px) scale(1.25);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -140px) scale(0.9);
+      }
+    }
+
+    /* พลุหัวใจตอนจบ */
+    .confetti-heart {
+      position: fixed;
+      top: -30px;
+      pointer-events: none;
+      z-index: 90;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(108vh) rotate(540deg);
+        opacity: 0.85;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <button class="sound-btn" id="soundToggle" title="เปิด/ปิดเสียง">🔊 เสียง: เปิด</button>
+
+  <main class="card">
+    <div class="badge">💌 จดหมายพิเศษถึง "นานะ"</div>
+
+    <div class="speech-bubble">
+      <div class="speech-title" id="speechTitle">เมี้ยว~ สวัสดีนานะ! 🐾</div>
+      <div class="speech-sub" id="speechSub">เจ้าเหมียวมีภารกิจสำคัญมากกก อยากมาบอกนานะแหละ</div>
+    </div>
+
+    <!-- ตัวละครน้องแมวลายสลิดใส่ปลอกคอระบายขาวดำโบว์ไข่มุก -->
+    <div class="cat-stage" id="catStage" title="ลองจิ้มลูบหัวน้องแมวดูสิ!">
+      <svg class="cat-svg" viewBox="0 0 280 265" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- ไล่สีขนลายสลิดน้ำตาลทอง -->
+          <radialGradient id="furHeadGrad" cx="50%" cy="42%" r="58%">
+            <stop offset="0%" stop-color="#c9a56b" />
+            <stop offset="55%" stop-color="#a27d46" />
+            <stop offset="100%" stop-color="#76572b" />
+          </radialGradient>
+
+          <radialGradient id="furBodyGrad" cx="50%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#b48e54" />
+            <stop offset="70%" stop-color="#886635" />
+            <stop offset="100%" stop-color="#5e441f" />
+          </radialGradient>
+
+          <radialGradient id="muzzleGrad" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#fff9ef" />
+            <stop offset="65%" stop-color="#edd9b7" />
+            <stop offset="100%" stop-color="#c4a26e" />
+          </radialGradient>
+
+          <!-- ลายตารางหมากรุกขาวดำสำหรับปลอกคอ -->
+          <pattern id="ginghamPattern" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+            <rect width="12" height="12" fill="#f7f7f7" />
+            <rect x="0" y="0" width="6" height="6" fill="#232326" />
+            <rect x="6" y="6" width="6" height="6" fill="#232326" />
+            <rect x="6" y="0" width="6" height="6" fill="#8e8e93" opacity="0.45" />
+            <rect x="0" y="6" width="6" height="6" fill="#8e8e93" opacity="0.45" />
+          </pattern>
+
+          <!-- ลายตาข่ายลูกไม้สีขาว -->
+          <pattern id="laceMeshPattern" width="5" height="5" patternUnits="userSpaceOnUse">
+            <path d="M 5 0 L 0 0 0 5" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.85" />
+          </pattern>
+
+          <!-- เงามุกสีขาว -->
+          <radialGradient id="pearlGrad" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="55%" stop-color="#f3efe9" />
+            <stop offset="88%" stop-color="#cfc7bc" />
+            <stop offset="100%" stop-color="#a89f93" />
+          </radialGradient>
+
+          <!-- อะไหล่ทองมุมโบว์ -->
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff099" />
+            <stop offset="45%" stop-color="#d9a536" />
+            <stop offset="100%" stop-color="#8c6214" />
+          </linearGradient>
+        </defs>
+
+        <!-- หางแมวลายสลิด -->
+        <g class="cat-tail">
+          <path d="M 198 225 C 242 215, 255 170, 232 152 C 218 141, 206 156, 216 170 C 225 182, 214 203, 192 208"
+                fill="none" stroke="#7d5c2e" stroke-width="19" stroke-linecap="round" />
+          <!-- ลายปล้องหาง -->
+          <path d="M 220 207 Q 228 212 224 220 M 234 185 Q 244 186 242 195 M 232 162 Q 241 158 242 166"
+                fill="none" stroke="#3b2912" stroke-width="4" stroke-linecap="round" />
+        </g>
+
+        <g class="cat-body-group">
+          <!-- ลำตัวแมว -->
+          <ellipse cx="140" cy="212" rx="64" ry="44" fill="url(#furBodyGrad)" stroke="#4c3517" stroke-width="2.5" />
+          <!-- ลายสลิดข้างลำตัว -->
+          <path d="M 85 205 Q 98 202 104 212 M 82 220 Q 96 218 102 228 M 195 205 Q 182 202 176 212 M 198 220 Q 184 218 178 228"
+                fill="none" stroke="#3d2910" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+
+          <!-- ชั้นที่ 1 ของปลอกคอ: ระบายผ้าลูกไม้ตาข่ายสีขาว -->
+          <g id="laceCollar">
+            <path d="M 65 154
+                     Q 58 172, 68 184
+                     Q 80 198, 96 205
+                     Q 118 216, 140 216
+                     Q 162 216, 184 205
+                     Q 200 198, 212 184
+                     Q 222 172, 215 154
+                     Z"
+                  fill="rgba(255, 255, 255, 0.72)" stroke="#ffffff" stroke-width="2" />
+            <path d="M 65 154
+                     Q 58 172, 68 184
+                     Q 80 198, 96 205
+                     Q 118 216, 140 216
+                     Q 162 216, 184 205
+                     Q 200 198, 212 184
+                     Q 222 172, 215 154
+                     Z"
+                  fill="url(#laceMeshPattern)" />
+            <!-- ขอบหยักลูกไม้ -->
+            <path d="M 67 183 Q 74 192 81 193 Q 88 201 96 203 Q 105 210 114 211 Q 125 216 135 215 Q 145 216 156 215 Q 166 214 175 209 Q 185 207 193 200 Q 202 197 209 188 Q 215 182 215 173"
+                  fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- ชั้นที่ 2 ของปลอกคอ: ระบายลายตารางหมากรุกขาวดำ (Gingham) -->
+          <g id="ginghamCollar">
+            <path d="M 74 148
+                     C 68 164, 75 178, 88 187
+                     C 103 197, 121 203, 140 203
+                     C 159 203, 177 197, 192 187
+                     C 205 178, 212 164, 206 148
+                     Z"
+                  fill="url(#ginghamPattern)" stroke="#1f1f22" stroke-width="2" />
+            <!-- เส้นจีบระบาย -->
+            <path d="M 88 158 L 83 182 M 104 164 L 101 193 M 122 168 L 121 200 M 158 168 L 159 200 M 176 164 L 179 193 M 192 158 L 197 182"
+                  stroke="#18181b" stroke-width="1.8" opacity="0.55" stroke-linecap="round" />
+          </g>
+
+          <!-- โบว์สีดำเดินด้ายขาว + มุมอะไหล่ทอง + จี้ไข่มุกตรงกลาง -->
+          <g id="bowAndPearl" transform="translate(140, 174)">
+            <!-- หางริบบิ้นโบว์ซ้าย -->
+            <path d="M -6 2 L -36 28 L -22 36 L -2 8 Z" fill="#1b1b1e" stroke="#111" stroke-width="1.5" />
+            <path d="M -8 5 L -31 26 M -4 7 L -21 31" stroke="#ffffff" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.85" />
+            <!-- มุมทองปลายริบบิ้นซ้าย -->
+            <path d="M -36 28 L -28 21 L -22 36 L -30 33 Z" fill="url(#goldGrad)" />
+
+            <!-- หางริบบิ้นโบว์ขวา -->
+            <path d="M 6 2 L 36 28 L 22 36 L 2 8 Z" fill="#1b1b1e" stroke="#111" stroke-width="1.5" />
+            <path d="M 8 5 L 31 26 M 4 7 L 21 31" stroke="#ffffff" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.85" />
+            <!-- มุมทองปลายริบบิ้นขวา -->
+            <path d="M 36 28 L 28 21 L 22 36 L 30 33 Z" fill="url(#goldGrad)" />
+
+            <!-- ปีกโบว์ซ้าย -->
+            <path d="M -4 -3 C -24 -16, -46 -12, -48 4 C -49 17, -26 17, -4 5 Z" fill="#1e1e22" stroke="#111" stroke-width="1.5" />
+            <path d="M -9 -2 C -24 -11, -41 -8, -43 3 C -44 12, -25 12, -9 3" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.85" />
+            <!-- มุมทองปีกโบว์ซ้าย -->
+            <path d="M -48 0 C -49 6, -46 12, -40 13 L -42 5 Z" fill="url(#goldGrad)" />
+
+            <!-- ปีกโบว์ขวา -->
+            <path d="M 4 -3 C 24 -16, 46 -12, 48 4 C 49 17, 26 17, 4 5 Z" fill="#1e1e22" stroke="#111" stroke-width="1.5" />
+            <path d="M 9 -2 C 24 -11, 41 -8, 43 3 C 44 12, 25 12, 9 3" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.85" />
+            <!-- มุมทองปีกโบว์ขวา -->
+            <path d="M 48 0 C 49 6, 46 12, 40 13 L 42 5 Z" fill="url(#goldGrad)" />
+
+            <!-- ปมโบว์ตรงกลาง -->
+            <rect x="-8" y="-7" width="16" height="14" rx="4" fill="#18181b" stroke="#000" stroke-width="1.2" />
+
+            <!-- ห่วงทอง + ไข่มุกสีขาว -->
+            <circle cx="0" cy="10" r="3" fill="none" stroke="#e5b84b" stroke-width="1.6" />
+            <rect x="-3" y="12" width="6" height="3" rx="1" fill="url(#goldGrad)" />
+            <circle cx="0" cy="22" r="8.5" fill="url(#pearlGrad)" stroke="#b5ada2" stroke-width="0.8" />
+            <ellipse cx="-2.8" cy="19" rx="2.5" ry="1.6" transform="rotate(-25 -2.8 19)" fill="#ffffff" opacity="0.9" />
+          </g>
+
+          <!-- หูซ้าย -->
+          <g class="cat-ear-left">
+            <path d="M 73 96 L 62 46 L 108 72 Z" fill="#8b6838" stroke="#3f2b12" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- ปลายหูสีเข้ม -->
+            <path d="M 62 46 L 67 64 L 78 58 Z" fill="#2c1d0b" />
+            <!-- ด้านในหู -->
+            <path d="M 76 90 L 69 57 L 100 74 Z" fill="#d9b49c" opacity="0.85" />
+            <!-- ขนปุยในหู -->
+            <path d="M 79 84 Q 85 77 92 81" fill="none" stroke="#f7ead9" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+
+          <!-- หูขวา -->
+          <g class="cat-ear-right">
+            <path d="M 207 96 L 218 46 L 172 72 Z" fill="#8b6838" stroke="#3f2b12" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- ปลายหูสีเข้ม -->
+            <path d="M 218 46 L 213 64 L 202 58 Z" fill="#2c1d0b" />
+            <!-- ด้านในหู -->
+            <path d="M 204 90 L 211 57 L 180 74 Z" fill="#d9b49c" opacity="0.85" />
+            <!-- ขนปุยในหู -->
+            <path d="M 201 84 Q 195 77 188 81" fill="none" stroke="#f7ead9" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+
+          <!-- หัวแมวทรงกลมแก้มยุ้ย -->
+          <ellipse cx="140" cy="112" rx="74" ry="56" fill="url(#furHeadGrad)" stroke="#3f2b12" stroke-width="2.5" />
+
+          <!-- ขนแก้มฟูด้านข้างซ้าย-ขวา -->
+          <path d="M 67 114 L 58 119 L 68 125 L 61 131 L 73 135" fill="#9a7540" stroke="#3f2b12" stroke-width="2" stroke-linejoin="round" />
+          <path d="M 213 114 L 222 119 L 212 125 L 219 131 L 207 135" fill="#9a7540" stroke="#3f2b12" stroke-width="2" stroke-linejoin="round" />
+
+          <!-- ลายสลิดรูปตัว 'M' บนหน้าผาก -->
+          <g stroke="#33210b" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88">
+            <path d="M 116 88 L 122 68 L 132 82 L 140 66 L 148 82 L 158 68 L 164 88" stroke-width="4.2" />
+            <path d="M 127 64 L 131 73 M 153 64 L 149 73" stroke-width="3" />
+            <!-- ลายขีดข้างแก้ม -->
+            <path d="M 76 116 Q 89 114 97 118" stroke-width="3.5" />
+            <path d="M 78 127 Q 91 126 99 130" stroke-width="3.2" />
+            <path d="M 204 116 Q 191 114 183 118" stroke-width="3.5" />
+            <path d="M 202 127 Q 189 126 181 130" stroke-width="3.2" />
+          </g>
+
+          <!-- บริเวณปากและคางสีครีมอ่อน -->
+          <ellipse cx="140" cy="134" rx="34" ry="23" fill="url(#muzzleGrad)" />
+
+          <!-- แก้มแดงระเรื่อ -->
+          <ellipse cx="95" cy="126" rx="11" ry="6.5" fill="#ff7597" opacity="0.48" />
+          <ellipse cx="185" cy="126" rx="11" ry="6.5" fill="#ff7597" opacity="0.48" />
+
+          <!-- ดวงตาแบบที่ 1: ตากลมโตสีเข้มแววตาวิบวับ (เหมือนในรูป) -->
+          <g id="eyesNormal">
+            <!-- ขอบตาสีครีมอ่อนรอบดวงตา -->
+            <ellipse cx="111" cy="109" rx="14.5" ry="13.5" fill="#e6cfa8" opacity="0.65" />
+            <ellipse cx="169" cy="109" rx="14.5" ry="13.5" fill="#e6cfa8" opacity="0.65" />
+            <!-- ลูกตาดำอมน้ำตาลเข้ม -->
+            <ellipse cx="111" cy="109" rx="12" ry="11.5" fill="#1e140c" />
+            <ellipse cx="169" cy="109" rx="12" ry="11.5" fill="#1e140c" />
+            <!-- ม่านตาสีอำพันเข้ม -->
+            <circle cx="111" cy="109" r="9.5" fill="none" stroke="#5c3d18" stroke-width="2" opacity="0.7" />
+            <circle cx="169" cy="109" r="9.5" fill="none" stroke="#5c3d18" stroke-width="2" opacity="0.7" />
+            <!-- แววตาประกาย -->
+            <circle cx="107" cy="105" r="3.4" fill="#ffffff" />
+            <circle cx="114" cy="112" r="1.5" fill="#ffffff" opacity="0.85" />
+            <circle cx="165" cy="105" r="3.4" fill="#ffffff" />
+            <circle cx="172" cy="112" r="1.5" fill="#ffffff" opacity="0.85" />
+            <!-- คิ้วหน้านิ่งขี้อ้อนนิดๆ แบบในรูป -->
+            <path d="M 97 98 Q 112 103 124 102" fill="none" stroke="#2d1d09" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M 183 98 Q 168 103 156 102" fill="none" stroke="#2d1d09" stroke-width="3.2" stroke-linecap="round" />
+          </g>
+
+          <!-- ดวงตาแบบที่ 2: ยิ้มตาหยีมีความสุข -->
+          <g id="eyesHappy" class="hidden">
+            <path d="M 98 111 Q 111 97 124 111" fill="none" stroke="#2b1b0a" stroke-width="4" stroke-linecap="round" />
+            <path d="M 156 111 Q 169 97 182 111" fill="none" stroke="#2b1b0a" stroke-width="4" stroke-linecap="round" />
+          </g>
+
+          <!-- ดวงตาแบบที่ 3: ตาเป็นประกายหัวใจ -->
+          <g id="eyesHeart" class="hidden">
+            <path d="M 111 118 C 111 118 97 109 97 101 C 97 96 103 94 111 101 C 119 94 125 96 125 101 C 125 109 111 118 111 118 Z" fill="#ff3b73" stroke="#fff" stroke-width="1.2" />
+            <path d="M 169 118 C 169 118 155 109 155 101 C 155 96 161 94 169 101 C 177 94 183 96 183 101 C 183 109 169 118 169 118 Z" fill="#ff3b73" stroke="#fff" stroke-width="1.2" />
+          </g>
+
+          <!-- ดวงตาแบบที่ 4: ทำหน้าอ้อนน้ำตาคลอ -->
+          <g id="eyesPleading" class="hidden">
+            <circle cx="111" cy="110" r="12" fill="#1e140c" />
+            <circle cx="169" cy="110" r="12" fill="#1e140c" />
+            <circle cx="107" cy="105" r="4.5" fill="#ffffff" />
+            <circle cx="115" cy="113" r="2.2" fill="#ffffff" />
+            <circle cx="165" cy="105" r="4.5" fill="#ffffff" />
+            <circle cx="173" cy="113" r="2.2" fill="#ffffff" />
+            <!-- คิ้วตกอ้อนๆ -->
+            <path d="M 97 103 Q 110 95 123 99" fill="none" stroke="#2d1d09" stroke-width="3" stroke-linecap="round" />
+            <path d="M 183 103 Q 170 95 157 99" fill="none" stroke="#2d1d09" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- กระพริบตา -->
+          <g id="eyesBlink" class="hidden">
+            <path d="M 98 110 L 124 110" stroke="#2b1b0a" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M 156 110 L 182 110" stroke="#2b1b0a" stroke-width="3.5" stroke-linecap="round" />
+          </g>
+
+          <!-- จมูกสีชมพูน้ำตาล + ขอบเข้ม -->
+          <path d="M 133 122 Q 140 119 147 122 L 140 129 Z" fill="#c97a6d" stroke="#4a281c" stroke-width="1.5" stroke-linejoin="round" />
+
+          <!-- ปากแมว -->
+          <path id="mouthNormal" d="M 140 129 L 140 134 M 126 135 Q 133 141 140 134 Q 147 141 154 135" fill="none" stroke="#3b2414" stroke-width="2.6" stroke-linecap="round" />
+          <path id="mouthOpen" class="hidden" d="M 129 135 Q 140 149 151 135 Z" fill="#ff758f" stroke="#3b2414" stroke-width="2.2" />
+
+          <!-- หนวดสีขาวเรียวยาวเหมือนในรูป -->
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.92">
+            <!-- หนวดซ้าย -->
+            <path d="M 116 131 Q 84 127 52 135" fill="none" />
+            <path d="M 115 136 Q 82 136 50 148" fill="none" />
+            <path d="M 117 141 Q 88 145 60 160" fill="none" />
+            <!-- หนวดขวา -->
+            <path d="M 164 131 Q 196 127 228 135" fill="none" />
+            <path d="M 165 136 Q 198 136 230 148" fill="none" />
+            <path d="M 163 141 Q 192 145 220 160" fill="none" />
+          </g>
+
+          <!-- พร็อพ 1: ซองจดหมายรัก (แสดงตอนเริ่มต้น) -->
+          <g id="propEnvelope" transform="translate(95, 206)">
+            <rect x="0" y="0" width="90" height="52" rx="8" fill="#ffffff" stroke="#ff7597" stroke-width="2.8" />
+            <path d="M 3 3 L 45 31 L 87 3" fill="none" stroke="#ff7597" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M 45 35 C 45 35 36 29 36 24 C 36 20 40 19 45 23 C 50 19 54 20 54 24 C 54 29 45 35 45 35 Z" fill="#ff477e" />
+          </g>
+
+          <!-- พร็อพ 2: หัวใจดวงใหญ่ "รักนานะ" (แสดงตอนสารภาพรัก) -->
+          <g id="propBigHeart" class="big-heart-prop hidden">
+            <path d="M 140 258 C 140 258 76 218 76 178 C 76 154 96 144 116 144 C 129 144 137 152 140 158 C 143 152 151 144 164 144 C 184 144 204 154 204 178 C 204 218 140 258 140 258 Z"
+                  fill="#ff477e" stroke="#ffffff" stroke-width="3.5" />
+            <text x="140" y="196" text-anchor="middle" fill="#ffffff" font-family="Mali, sans-serif" font-size="21" font-weight="700">รักนานะ</text>
+            <text x="140" y="216" text-anchor="middle" fill="#ffe3ec" font-family="Mali, sans-serif" font-size="12" font-weight="600">ที่สุดในโลกเลย 💖</text>
+          </g>
+
+          <!-- อุ้งเท้าหน้าลายสลิด + ถุงเท้าครีม -->
+          <g id="pawsGroup">
+            <!-- อุ้งเท้าซ้าย -->
+            <ellipse cx="94" cy="224" rx="19" ry="14" fill="#9a7540" stroke="#3f2b12" stroke-width="2.3" />
+            <ellipse cx="91" cy="227" rx="13" ry="9" fill="#dfc498" />
+            <path d="M 85 224 L 85 233 M 92 224 L 92 234 M 99 224 L 99 233" stroke="#5a3f1c" stroke-width="1.8" stroke-linecap="round" />
+
+            <!-- อุ้งเท้าขวา -->
+            <ellipse cx="186" cy="224" rx="19" ry="14" fill="#9a7540" stroke="#3f2b12" stroke-width="2.3" />
+            <ellipse cx="189" cy="227" rx="13" ry="9" fill="#dfc498" />
+            <path d="M 181 224 L 181 233 M 188 224 L 188 234 M 195 224 L 195 233" stroke="#5a3f1c" stroke-width="1.8" stroke-linecap="round" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="pet-hint">✨ กดจิ้มที่ตัวน้องแมวเพื่อลูบหัวได้นะ ✨</div>
+
+    <!-- ปุ่มกดโต้ตอบ -->
+    <div class="btn-group" id="btnGroup">
+      <button class="btn btn-primary" id="mainActionBtn">เปิดจดหมายดูซิ 💌</button>
+    </div>
+  </main>
+
+  <script>
+    // ระบบเสียงสังเคราะห์น่ารักๆ (Web Audio API)
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playMeow(pitch = 520) {
+      if (!soundEnabled) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(pitch * 0.85, now);
+      osc.frequency.exponentialRampToValueAtTime(pitch * 1.28, now + 0.14);
+      osc.frequency.exponentialRampToValueAtTime(pitch * 0.72, now + 0.42);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.45);
+    }
+
+    function playSparkle() {
+      if (!soundEnabled) return;
+      initAudio();
+      const notes = [659.25, 880, 1046.5, 1318.5];
+      notes.forEach((freq, idx) => {
+        const now = audioCtx.currentTime + idx * 0.07;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      });
+    }
+
+    document.getElementById('soundToggle').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundToggle').textContent = soundEnabled ? '🔊 เสียง: เปิด' : '🔇 เสียง: ปิด';
+      if (soundEnabled) playMeow(600);
+    });
+
+    // สร้างหัวใจพื้นหลังลอยช้าๆ
+    const bgHearts = document.getElementById('bgHearts');
+    const heartSymbols = ['💖', '💗', '💕', '🌸', '🐾'];
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement('span');
+      span.className = 'floating-bg-heart';
+      span.textContent = heartSymbols[i % heartSymbols.length];
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.fontSize = (16 + Math.random() * 18) + 'px';
+      span.style.animationDuration = (9 + Math.random() * 10) + 's';
+      span.style.animationDelay = (-Math.random() * 15) + 's';
+      bgHearts.appendChild(span);
+    }
+
+    // ควบคุมสีหน้าน้องแมว
+    const eyesMap = {
+      normal: document.getElementById('eyesNormal'),
+      happy: document.getElementById('eyesHappy'),
+      heart: document.getElementById('eyesHeart'),
+      pleading: document.getElementById('eyesPleading'),
+      blink: document.getElementById('eyesBlink')
+    };
+    let currentExpression = 'normal';
+
+    function setExpression(type, openMouth = false) {
+      currentExpression = type;
+      Object.keys(eyesMap).forEach(key => {
+        eyesMap[key].classList.toggle('hidden', key !== type);
+      });
+      document.getElementById('mouthNormal').classList.toggle('hidden', openMouth);
+      document.getElementById('mouthOpen').classList.toggle('hidden', !openMouth);
+    }
+
+    // กระพริบตาอัตโนมัติ
+    setInterval(() => {
+      if (currentExpression === 'normal' || currentExpression === 'pleading') {
+        const prev = currentExpression;
+        Object.keys(eyesMap).forEach(k => eyesMap[k].classList.toggle('hidden', k !== 'blink'));
+        setTimeout(() => {
+          if (currentExpression === prev) setExpression(prev, !document.getElementById('mouthOpen').classList.contains('hidden'));
+        }, 140);
+      }
+    }, 3800);
+
+    // เอฟเฟกต์กดลูบหัวน้องแมว
+    const catStage = document.getElementById('catStage');
+    const petPhrases = [
+      'เมี้ยว~ ลูบหัวอีกชอบจัง 🥰',
+      'ครืดดด... นานะมืออุ่นที่สุดเลย 🐾',
+      'เมี้ยววว รักนานะนะงับ 💖',
+      'อ้อนๆๆๆ ขอกอดหน่อยได้มั้ย 🐱'
+    ];
+    let petCount = 0;
+
+    catStage.addEventListener('click', (e) => {
+      playMeow(540 + (petCount % 3) * 45);
+      petCount++;
+
+      // ปล่อยหัวใจลอยตรงจุดที่จิ้ม
+      for (let i = 0; i < 4; i++) {
+        const h = document.createElement('div');
+        h.className = 'pop-heart';
+        h.textContent = ['💖', '💕', '🐾', '✨'][i];
+        h.style.left = (e.clientX + (Math.random() * 50 - 25)) + 'px';
+        h.style.top = (e.clientY + (Math.random() * 20 - 10)) + 'px';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1000);
+      }
+
+      const prevExp = currentExpression;
+      setExpression('happy', true);
+      if (step < 3) {
+        document.getElementById('speechSub').textContent = petPhrases[petCount % petPhrases.length];
+      }
+      setTimeout(() => {
+        setExpression(prevExp, prevExp === 'heart');
+      }, 750);
+    });
+
+    // ขั้นตอนการบอกรักทีละสเต็ป
+    const speechTitle = document.getElementById('speechTitle');
+    const speechSub = document.getElementById('speechSub');
+    const btnGroup = document.getElementById('btnGroup');
+    const propEnvelope = document.getElementById('propEnvelope');
+    const propBigHeart = document.getElementById('propBigHeart');
+
+    let step = 0;
+    let dodgeCount = 0;
+
+    function launchHeartConfetti() {
+      const icons = ['💖', '💗', '💓', '💕', '🌸', '🐾', '✨'];
+      for (let i = 0; i < 45; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.className = 'confetti-heart';
+          el.textContent = icons[Math.floor(Math.random() * icons.length)];
+          el.style.left = Math.random() * 100 + 'vw';
+          el.style.fontSize = (18 + Math.random() * 20) + 'px';
+          el.style.animationDuration = (2.4 + Math.random() * 2.2) + 's';
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 4800);
+        }, i * 55);
+      }
+    }
+
+    function renderStep() {
+      if (step === 1) {
+        playMeow(520);
+        setExpression('normal', true);
+        speechTitle.textContent = 'รู้มั้ยนานะ... 🐱💭';
+        speechSub.textContent = 'ทุกวันที่มีนานะอยู่ด้วย มันเป็นวันที่ดีที่สุดของเค้าเลยนะ';
+        btnGroup.innerHTML = `<button class="btn btn-primary" id="nextBtn1">แล้วไงต่อเหรอ? 👀</button>`;
+        document.getElementById('nextBtn1').onclick = () => {
+          step = 2;
+          renderStep();
+        };
+      } else if (step === 2) {
+        playMeow(580);
+        setExpression('pleading', false);
+        speechTitle.textContent = 'เจ้าเหมียวแอบเขินจัง... 😳';
+        speechSub.textContent = 'ขอสารภาพความในใจตรงนี้เลยได้มั้ยงับ...';
+        btnGroup.innerHTML = `<button class="btn btn-primary" id="nextBtn2">บอกมาเลยเจ้าเหมียว! 💖</button>`;
+        document.getElementById('nextBtn2').onclick = () => {
+          step = 3;
+          renderStep();
+        };
+      } else if (step === 3) {
+        playSparkle();
+        playMeow(640);
+        propEnvelope.classList.add('hidden');
+        propBigHeart.classList.remove('hidden');
+        setExpression('heart', true);
+        launchHeartConfetti();
+
+        speechTitle.textContent = 'รักนานะที่สุดเลยนะ! 💖🐾';
+        speechSub.textContent = 'ขอบคุณที่น่ารักและใจดีเสมอ อยู่ด้วยกันไปนานๆ เลยน้า~';
+
+        btnGroup.innerHTML = `
+          <button class="btn btn-primary" id="loveBackBtn">รักเหมือนกันนะ! 💕</button>
+          <button class="btn btn-secondary" id="noLoveBtn">ไม่รักหรอก 😜</button>
+        `;
+
+        document.getElementById('loveBackBtn').onclick = () => {
+          step = 4;
+          renderStep();
+        };
+
+        const noBtn = document.getElementById('noLoveBtn');
+        const dodgeHandler = (e) => {
+          e.preventDefault();
+          dodgeCount++;
+          playMeow(430);
+          setExpression('pleading', false);
+
+          const pleads = [
+            'งื้อออ กดผิดปุ่มแน่เลยนานะ 🥺',
+            'เมี้ยววว อย่าใจร้ายกับเจ้าเหมียวสิ 😿',
+            'ปุ่มนี้เสียแล้ว กดปุ่มชมพูข้างๆ น้า 💕',
+            'ไม่ยอมหรอก เจ้าเหมียวรักนานะขนาดนี้! 🐾'
+          ];
+          speechSub.textContent = pleads[dodgeCount % pleads.length];
+
+          const offsetX = (Math.random() > 0.5 ? 1 : -1) * (55 + Math.random() * 65);
+          const offsetY = (Math.random() > 0.5 ? 1 : -1) * (25 + Math.random() * 45);
+          noBtn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+        };
+
+        noBtn.addEventListener('mouseenter', dodgeHandler);
+        noBtn.addEventListener('touchstart', dodgeHandler);
+        noBtn.addEventListener('click', dodgeHandler);
+      } else if (step === 4) {
+        playSparkle();
+        playMeow(680);
+        setExpression('happy', true);
+        launchHeartConfetti();
+
+        speechTitle.textContent = 'เย้!! นานะรักเค้าด้วย 🎉💖';
+        speechSub.textContent = 'เจ้าเหมียวมีความสุขที่สุดในโลกเลย เมี้ยววว~ 🐱✨';
+
+        btnGroup.innerHTML = `
+          <button class="btn btn-primary" id="moreHeartsBtn">โปรยหัวใจอีก! 💖</button>
+          <button class="btn btn-secondary" id="replayBtn">ดูอีกรอบ 🔄</button>
+        `;
+
+        document.getElementById('moreHeartsBtn').onclick = () => {
+          playSparkle();
+          launchHeartConfetti();
+        };
+
+        document.getElementById('replayBtn').onclick = () => {
+          step = 0;
+          dodgeCount = 0;
+          propBigHeart.classList.add('hidden');
+          propEnvelope.classList.remove('hidden');
+          setExpression('normal', false);
+          speechTitle.textContent = 'เมี้ยว~ สวัสดีนานะ! 🐾';
+          speechSub.textContent = 'เจ้าเหมียวมีภารกิจสำคัญมากกก อยากมาบอกนานะแหละ';
+          btnGroup.innerHTML = `<button class="btn btn-primary" id="mainActionBtn">เปิดจดหมายดูซิ 💌</button>`;
+          document.getElementById('mainActionBtn').onclick = () => {
+            step = 1;
+            renderStep();
+          };
+        };
+      }
+    }
+
+    document.getElementById('mainActionBtn').addEventListener('click', () => {
+      step = 1;
+      renderStep();
+    });
+  </script>
+</body>
+</html>
